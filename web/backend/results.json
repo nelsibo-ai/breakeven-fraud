@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Approve everything",
+    "position": 1,
+    "cost_5": 487462,
+    "cost_20": 487462,
+    "blocked_percent": 0.0,
+    "amount_stopped_percent": 0.0,
+    "cost_50": 487462
+  },
+  {
+    "name": "Simple reference",
+    "position": 2,
+    "pr_auc": 0.123,
+    "pr_auc_low": 0.102,
+    "pr_auc_high": 0.147,
+    "cost_5": 206762,
+    "cost_20": 340435,
+    "blocked_percent": 4.9,
+    "amount_stopped_percent": 46.9,
+    "cost_50": 431976
+  },
+  {
+    "name": "Logistic regression",
+    "position": 3,
+    "pr_auc": 0.429,
+    "pr_auc_low": 0.369,
+    "pr_auc_high": 0.489,
+    "cost_5": 152578,
+    "cost_20": 252381,
+    "blocked_percent": 7.4,
+    "amount_stopped_percent": 70.3,
+    "cost_50": 340112
+  },
+  {
+    "name": "Random Forest",
+    "position": 4,
+    "pr_auc": 0.531,
+    "pr_auc_low": 0.48,
+    "pr_auc_high": 0.585,
+    "cost_5": 137159,
+    "cost_20": 214869,
+    "blocked_percent": 6.8,
+    "amount_stopped_percent": 74.7,
+    "cost_50": 293350
+  },
+  {
+    "name": "Gradient Boosting",
+    "position": 5,
+    "pr_auc": 0.558,
+    "pr_auc_low": 0.508,
+    "pr_auc_high": 0.608,
+    "cost_5": 116383,
+    "cost_20": 206335,
+    "blocked_percent": 7.1,
+    "amount_stopped_percent": 77.1,
+    "cost_50": 282233
+  }
+]

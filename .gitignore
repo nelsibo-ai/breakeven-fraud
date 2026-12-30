@@ -1,0 +1,23 @@
+# The IEEE-CIS data cannot be redistributed, and the results by transaction come from it
+data/
+
+# Secrets
+.env
+.env.*
+
+# Environments and packages
+venv/
+node_modules/
+
+# Generated files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+dist/
+web/backend/db.sqlite3
+
+# Editors and system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

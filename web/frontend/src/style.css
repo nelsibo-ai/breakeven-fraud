@@ -1,0 +1,602 @@
+/* Navy for the structure, gold for the chosen option, red and green only for decisions.
+   The charts of the notebooks use the same colours, from src/palette.py. */
+:root {
+  --ink: #14233a;
+  --muted: #53627a;
+  --navy: #0b1f3a;
+  --steel: #8fa0b5;
+  --line: #d3dbe5;
+  --gold: #be8800;
+  --gold-light: #dcb765;
+  --red: #b3261e;
+  --green: #1f7a55;
+  --serif: 'Bodoni Moda Variable', 'Bodoni MT', Georgia, serif;
+}
+
+body {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+h1,
+h2,
+.site-name,
+.verdict,
+.figure,
+.plot-region {
+  font-family: var(--serif);
+}
+
+h1 {
+  font-size: 2.4rem;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-top: 3rem;
+}
+
+legend {
+  font-size: 1rem;
+}
+
+/* Header */
+
+.site-header {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 1rem 0;
+}
+
+.site-name {
+  align-items: center;
+  display: inline-flex;
+  font-size: 1.35rem;
+  gap: 0.6rem;
+  margin-right: 1rem;
+}
+
+.logo {
+  height: 1.6rem;
+  width: auto;
+}
+
+.logo path {
+  fill: none;
+  stroke: var(--gold-light);
+  stroke-width: 2;
+}
+
+.logo circle {
+  fill: #ffffff;
+}
+
+.site-header a {
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header a:hover,
+.site-header a.active {
+  border-bottom-color: var(--gold-light);
+}
+
+/* Footer: it stays at the bottom of the window even when the page is short. */
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-footer {
+  background: var(--navy);
+  color: #ffffff;
+  margin-top: auto;
+  padding: 1.25rem 0;
+}
+
+.site-footer a {
+  color: #ffffff;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.site-footer a:hover {
+  color: var(--gold-light);
+}
+
+/* Pages */
+
+.page {
+  padding-top: 2.25rem;
+  padding-bottom: 4.5rem;
+}
+
+.page p {
+  max-width: 75ch;
+}
+
+.page a {
+  color: #1d4f91;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.narrow {
+  max-width: 480px;
+}
+
+/* The colour goes to both sides of the window without making the page wider. */
+.hero {
+  background: var(--navy);
+  color: #ffffff;
+  margin-top: -2.25rem;
+  padding: 3.5rem 0;
+  border-image: linear-gradient(var(--navy), var(--navy)) fill 0 / 0 / 1px 100vmax;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+  line-height: 1.1;
+  max-width: 26ch;
+  text-wrap: balance;
+  margin-bottom: 1.25rem;
+}
+
+.lead-text {
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+
+/* One transaction and the rule */
+
+.demo {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 4rem;
+  margin-top: 2rem;
+}
+
+.demo figure {
+  margin: 0;
+}
+
+.demo figcaption {
+  color: #b9c7da;
+  font-size: 0.9rem;
+  max-width: 62ch;
+  padding-left: 9%;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0;
+}
+
+.figure {
+  font-size: 1.5rem;
+}
+
+/* The sliders are a thin line with a small vertical mark. */
+.demo input.form-range {
+  height: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.demo input::-webkit-slider-runnable-track {
+  background: #5b7396;
+  height: 1px;
+}
+
+.demo input::-moz-range-track {
+  background: #5b7396;
+  height: 1px;
+}
+
+.demo input::-webkit-slider-thumb {
+  background: var(--gold-light);
+  border-radius: 0;
+  width: 3px;
+  height: 20px;
+  margin-top: -10px;
+}
+
+.demo input::-moz-range-thumb {
+  background: var(--gold-light);
+  border-radius: 0;
+  width: 3px;
+  height: 20px;
+}
+
+.verdict {
+  color: #ffffff;
+  display: inline-block;
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 1rem 0 0.75rem;
+  padding: 0.2rem 1.1rem 0.3rem;
+}
+
+.verdict.block {
+  background: var(--red);
+}
+
+.verdict.approve {
+  background: var(--green);
+}
+
+.ledger {
+  margin: 1.25rem 0;
+  max-width: 480px;
+}
+
+.ledger div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding: 0.55rem 0;
+}
+
+.ledger div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger dt {
+  font-weight: 400;
+}
+
+.ledger dd {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.ledger .cheaper dd {
+  color: var(--gold);
+}
+
+.hero .ledger div {
+  border-color: #34507a;
+}
+
+.hero .ledger .cheaper dd {
+  color: var(--gold-light);
+}
+
+/* The curve of the rule */
+
+.plot {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+}
+
+.plot text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.plot .plot-region {
+  fill: var(--ink);
+  font-size: 19px;
+}
+
+.plot .low {
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 6;
+}
+
+.hero .plot .low {
+  stroke: var(--navy);
+}
+
+.plot-and-costs {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.plot-grid {
+  stroke: #e6ebf2;
+}
+
+.plot-axis {
+  stroke: var(--steel);
+}
+
+.plot-area {
+  fill: var(--red);
+  opacity: 0.05;
+}
+
+.plot-curve {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
+
+.plot-guide {
+  stroke: var(--steel);
+  stroke-dasharray: 2 4;
+}
+
+.plot-point {
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.plot-point.block {
+  fill: var(--red);
+}
+
+.plot-point.approve {
+  fill: var(--green);
+}
+
+.plot-point.clickable {
+  cursor: pointer;
+}
+
+.plot-point.clickable:hover {
+  stroke: var(--ink);
+}
+
+.hero .plot text {
+  fill: #b9c7da;
+}
+
+.hero .plot .plot-region {
+  fill: #ffffff;
+}
+
+.hero .plot-grid {
+  stroke: #1c3557;
+}
+
+.hero .plot-axis,
+.hero .plot-guide {
+  stroke: #5b7396;
+}
+
+.hero .plot-area {
+  fill: #ffffff;
+  opacity: 0.035;
+}
+
+.hero .plot-curve {
+  stroke: var(--gold-light);
+}
+
+.hero .plot-point.block {
+  fill: #f2a797;
+}
+
+.hero .plot-point.approve {
+  fill: #a5d9bf;
+}
+
+/* Bars */
+
+.bars {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #e6ebf2;
+}
+
+.bar-track {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-right: 6rem;
+}
+
+.bar {
+  background: var(--steel);
+  height: 7px;
+  flex-shrink: 0;
+  transition: width 0.35s ease-out;
+}
+
+.bar-value {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+
+.bars .strong .bar {
+  background: var(--gold);
+}
+
+.bars .strong .bar-name,
+.bars .strong .bar-value {
+  font-weight: 600;
+}
+
+.chart-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+.chart-options button {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  padding: 0 0.1rem;
+  margin-right: 1.25rem;
+}
+
+.chart-options button:hover {
+  color: var(--ink);
+}
+
+.chart-options button[aria-pressed='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+/* Probability and threshold in the list */
+
+.scale {
+  position: relative;
+  height: 2px;
+  min-width: 90px;
+  margin: 0.45rem 0 0.2rem;
+  background: var(--line);
+}
+
+.scale-fill {
+  height: 100%;
+  background: var(--green);
+}
+
+.above .scale-fill {
+  background: var(--red);
+}
+
+.scale-mark {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  background: var(--ink);
+}
+
+/* Tables and forms */
+
+.table th {
+  color: var(--muted);
+  font-weight: 400;
+  border-bottom: 1px solid var(--navy);
+}
+
+.table td {
+  border-color: #e6ebf2;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.capital {
+  text-transform: capitalize;
+}
+
+.chosen td {
+  font-weight: 600;
+}
+
+.chosen td:first-child {
+  color: #8a6300;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.btn,
+.form-control,
+.form-select,
+.alert {
+  border-radius: 0;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--navy);
+  --bs-btn-border-color: var(--navy);
+  --bs-btn-hover-bg: #1b3a66;
+  --bs-btn-hover-border-color: #1b3a66;
+  --bs-btn-active-bg: #1b3a66;
+  --bs-btn-active-border-color: #1b3a66;
+}
+
+.decision {
+  color: #ffffff;
+  display: inline-block;
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 0.05em 0.6em;
+}
+
+.decision.block {
+  background: var(--red);
+}
+
+.decision.approve {
+  background: var(--green);
+}
+
+/* In the tables only the blocks have a label, because most transactions are approved. */
+.table .decision.approve {
+  background: none;
+  color: var(--green);
+  padding-left: 0;
+}
+
+@media (max-width: 767px) {
+  .demo {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .plot-and-costs {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .demo figcaption {
+    padding-left: 0;
+  }
+
+  .plot text {
+    font-size: 17px;
+  }
+
+  .plot .plot-region {
+    font-size: 26px;
+  }
+
+  .bars li {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}
